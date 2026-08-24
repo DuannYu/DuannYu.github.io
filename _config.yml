@@ -33,9 +33,12 @@ plugins:
 #   - vendor/gems/
 #   - vendor/ruby/
 
+# Keep the News source files for future use, but do not publish the archive page.
+exclude:
+  - news.html
+
 # timezone: Asia/Shanghai
 
 collections:
   - publications
-  - news
   - showcase
