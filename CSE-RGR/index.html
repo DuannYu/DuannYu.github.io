@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSE-RGR | Relation-Guided Refinement of CLIP Visual Features with Cross-Modal Semantic Evidence</title>
+<meta name="description" content="CSE-RGR uses image–text responses to verify visual neighbors and project frozen CLIP features into 128 dimensions.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="mark">CSE-RGR</div>
+<h1>Relation-Guided Refinement of CLIP Visual Features with Cross-Modal Semantic Evidence</h1>
+<div class="authors"><a href="https://duannyu.github.io/">Yu Duan</a><span>Yiyan Zhou</span><span>Xiangdong Zhang</span><span>Quanxue Gao</span></div>
+<div>School of Telecommunications Engineering, Xidian University</div>
+<nav>
+<a href="https://github.com/DuannYu/CSE-RGR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Code</a>
+<a href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m8 10V3m8 17v-7"/></svg>Results</a>
+<a href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q6 3 6 6v3q0 3-4 3 4 0 4 3v3q0 3 3 3M15 3q3 0 3 3v3q0 3 4 3-4 0-4 3v3q0 3-3 3"/></svg>BibTeX</a>
+</nav>
+</header>
+<main>
+<figure>
+<a href="fig1.png"><img src="fig1.png" width="1680" height="587" alt="In CLIP space the pug is closer to a white cat on grass than to a golden retriever, despite matching the dog text prototype."></a>
+<figcaption><strong>When does a dog look more like a cat?</strong> A shared grassy background brings the pug closer to the cat than to another dog (d₁ &lt; d₂). Yet the two dogs still match the same text prompt. CSE-RGR uses this agreement to check which visual neighbors belong together.</figcaption>
+</figure>
+<section>
+<h2>Abstract</h2>
+<p>CLIP learns to align images with text, but nearby images in its visual feature space can share a background or style while depicting different categories. We introduce CSE-RGR, a method that uses CLIP’s own image–text responses to refine these visual neighborhoods. We first find visually similar images, then compare how each image responds to the target class names. The resulting graph guides a linear projection that brings verified neighbors closer while preserving variation across the dataset.</p>
+<p>The projection produces 128-dimensional visual features without fine-tuning CLIP. Across ten datasets and three backbones, these features improve average performance over raw CLIP on image retrieval, nearest class mean classification, clustering, and few-shot classification.</p>
+</section>
+<section>
+<h2>How CSE-RGR works</h2>
+<figure>
+<a href="fig2.png"><img src="fig2.png" width="1680" height="781" alt="The projection contracts verified edges while preserving global variation. A cross marks a rejected candidate between two groups."></a>
+<figcaption><strong>Learning from verified neighbors.</strong> Green edges link samples with compatible image–text responses. The rejected red edge would pull two distinct groups together.</figcaption>
+</figure>
+<ol>
+<li><strong>Find candidates.</strong> For each image, select its 20 nearest neighbors by cosine similarity in the frozen CLIP visual space.</li>
+<li><strong>Check semantic agreement.</strong> Compare the two images’ response distributions over the target class names. Multiply their nonnegative visual similarity by the squared cosine similarity of these distributions. Keep the five highest-scoring edges per image.</li>
+<li><strong>Project the features.</strong> Solve a generalized eigenvalue problem using the graph and the total feature scatter. Apply the learned projection to centered visual features and normalize the output.</li>
+</ol>
+</section>
+<section id="results">
+<h2>Results</h2>
+<p>On ViT-B/16, CSE-RGR raises mean retrieval mAP from 44.84% to 60.85% while reducing the feature dimension from 512 to 128. The largest few-shot gain comes with just one labeled example per class, at 16.31 percentage points.</p>
+<div class="controls" role="group" aria-label="CLIP backbone">
+<button aria-pressed="true">ViT-B/16</button><button aria-pressed="false">ViT-B/32</button><button aria-pressed="false">RN50</button>
+</div>
+<table aria-live="polite">
+<caption>Ten-dataset macro-averages (%)</caption>
+<thead><tr><th>Metric</th><th>Raw CLIP</th><th>CSE-RGR</th><th>Gain (pp)</th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="note">Retrieval and nearest class mean (NCM) classification fit the projection on the gallery alone. Clustering and few-shot classification use a transductive setting with access to unlabeled samples. Gains are in percentage points.</p>
+</section>
+<section>
+<h2>What drives the gains?</h2>
+<div class="pair">
+<figure>
+<a href="fig3.png"><img loading="lazy" src="fig3.png" width="1680" height="1483" alt="Component ablation showing the impact of text verification, local graph structure and global preservation."></a>
+<figcaption><strong>Component ablation.</strong> Removing text verification costs 4.0 points of retrieval mAP. Removing global preservation causes the largest drop, at 29.9 points.</figcaption>
+</figure>
+<figure>
+<a href="fig4.png"><img loading="lazy" src="fig4.png" width="1680" height="1328" alt="Retrieval peaks at 64 dimensions, while NCM accuracy continues to increase with dimension."></a>
+<figcaption><strong>Output dimension.</strong> Retrieval peaks at 64 dimensions, while NCM accuracy continues to rise. We use 128 dimensions to balance both tasks.</figcaption>
+</figure>
+</div>
+</section>
+<section id="bibtex">
+<h2>BibTeX</h2><p class="pending">Citation coming soon.</p>
+</section>
+</main>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+* {box-sizing:border-box}
+body {margin:0 auto 80px;padding:0 22px;max-width:1100px;color:#262d39;font:17px/1.65 system-ui,sans-serif}
+header {text-align:center;padding:50px 0 38px;color:#505968}
+.mark {font-weight:750;letter-spacing:.14em;color:#25659a}
+h1,h2 {color:#192333;line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
+h1 {font-size:clamp(29px,4vw,46px);margin:12px auto 24px}
+.authors,nav,.controls {display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+.authors {font-size:20px;color:#192333;margin-bottom:4px}
+a {color:#166ca8;text-decoration:none}
+a:hover {text-decoration:underline}
+nav {margin-top:22px;gap:8px}
+nav a,button {display:inline-flex;align-items:center;gap:8px;font:550 15px system-ui;padding:10px 18px;border:0;border-radius:30px;cursor:pointer}
+nav a {background:#253040;color:white}
+nav a:hover,button:hover,button[aria-pressed=true] {background:#19649c;color:white;text-decoration:none}
+svg {width:17px;fill:none;stroke:currentColor;stroke-width:2.4}
+main {max-width:840px;margin:auto}
+figure {margin:0 auto}
+img {display:block;width:100%;height:auto;cursor:zoom-in}
+figcaption,.note {font-size:16px;color:#485363;line-height:1.55;margin-top:18px}
+strong {color:#192333}
+section {margin-top:52px;scroll-margin-top:22px}
+h2 {font-size:32px;text-align:center;margin:0 0 22px}
+section>figure {max-width:680px}
+ol {padding-left:24px}
+li {margin:.7em 0;padding-left:5px}
+li::marker {font-weight:bold;color:#19649c}
+.controls {gap:6px;margin:26px 0 15px}
+button {background:#eef3f8;color:#205987}
+table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right}
+caption {font-size:15px;color:#526077;padding-bottom:10px}
+td,th {padding:9px 12px;border-bottom:1px solid #dce4eb}
+th:first-child {text-align:left;font-weight:500}
+thead {background:#f4f7fa}
+td:nth-child(3) {font-weight:bold;color:#165c96}
+td:last-child {color:#107061}
+.pair {display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.pair a {display:grid;align-items:center;aspect-ratio:1.13}
+.pending {text-align:center;color:#526077}
+@media(max-width:650px){
+ body {font-size:16px;padding:0 16px}
+ header {padding:28px 0;font-size:15px}
+ .authors {font-size:17px;gap:2px 14px}
+ nav a,button {padding:9px 11px;font-size:14px;gap:5px}
+ section {margin-top:36px}
+ h2 {font-size:26px}
+ table {font-size:13px}
+ td,th {padding:8px 3px}
+ .pair {grid-template-columns:1fr}
+ .pair a {aspect-ratio:auto}
+}
